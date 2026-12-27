@@ -10,6 +10,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .estate-portal-callout {
+      margin-top: 28px;
+      padding: 24px 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .estate-portal-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .estate-portal-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--brand-deep);
+    }
+    .estate-portal-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body data-page="contents">
 
@@ -85,6 +121,19 @@
               <li>地方移住および拠点づくりの支援</li>
             </ul>
             <p class="pillar-tail">一人ひとりのライフスタイルに向き合い、長く愛せる理想の住まいをともに見つけ出します。</p>
+
+            <!-- 賃貸物件専用サイト OIKIA 誘導バナー -->
+            <div class="estate-portal-callout">
+              <div>
+                <span class="estate-portal-eyebrow">OIKIA — MYST RENTAL RESIDENCE</span>
+                <p class="estate-portal-title">賃貸物件専用サイト「OIKIA（オイキア）」</p>
+                <p class="estate-portal-desc">当社管理・取り扱い賃貸物件の所在地や最新の空室状況をご確認いただけます。</p>
+              </div>
+              <a href="estate/index.html" class="link-more">
+                <span>物件サイトを見る</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
 
