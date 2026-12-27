@@ -1,17 +1,17 @@
 /* =====================================================================
-   マイスト株式会社 共通設定・お知らせデータ（ここだけで全ページ更新）
+   マイスト株式会社 共通設定・お知らせ一元管理（ここだけで全ページ連動）
    ===================================================================== */
 
-// 1. Googleスプレッドシート自動連携（使う場合のみCSV公開URLを入力）
+// 1. Googleスプレッドシート自動連携（使う場合のみ「ウェブに公開 → CSV」のURLを入力）
 //    列構成：A列=日付 / B列=タイトル / C列=カテゴリ / D列=本文 / E列=外部リンクURL(任意)
 const GOOGLE_SHEET_CSV_URL = "";
 
-// 2. お問い合わせフォーム送信先（既存サーバーのCGI/PHPやFormspreeを使う場合はURLを設定）
-//    空欄のままなら、送信時に公式アドレス宛のメールソフトが自動起動します
+// 2. お問い合わせフォーム送信先（サーバー側のメール送信プログラム等を使う場合はURLを指定）
+//    空欄のままなら、公式アドレス宛のメールソフトが自動起動します
 const CONTACT_FORM_ACTION = "";
 const OFFICIAL_CONTACT_EMAIL = "inagaki@chuyou.asia";
 
-// 3. 新着情報データ（TOPページの最新5件・新着情報一覧ページの両方に自動反映されます）
+// 3. 新着情報データ（TOPページの最新5件・新着情報一覧ページの両方に自動反映）
 /* NEWS_START */
 let NEWS_DATA = [
   {
@@ -53,7 +53,7 @@ let NEWS_DATA = [
 /* NEWS_END */
 
 /* =====================================================================
-   共通ヘッダー・フッター描画・ニュース連携エンジン（編集不要）
+   共通ヘッダー・フッター描画・ニュース連携エンジン（通常は編集不要）
    ===================================================================== */
 (function () {
   const currentPage = document.body.dataset.page || "";
@@ -64,12 +64,9 @@ let NEWS_DATA = [
     headerMount.innerHTML = `
       <header class="site-header" id="siteHeader">
         <div class="header-inner">
-          <a href="index.html" class="brand-link">
-            <img src="logo.png" alt="マイスト株式会社 公式マーク" class="brand-mark">
-            <span class="brand-text-group">
-              <span class="brand-name">マイスト株式会社</span>
-              <span class="brand-en">MYST Co., Ltd.</span>
-            </span>
+          <a href="index.html" class="brand-logo">
+            <img src="logo.png" alt="マイスト株式会社 公式マーク">
+            <span>マイスト株式会社</span>
           </a>
           <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
             <span></span>
@@ -80,7 +77,7 @@ let NEWS_DATA = [
             <a href="contents.html" class="nav-link ${currentPage === "contents" ? "is-current" : ""}">事業案内</a>
             <a href="news.html" class="nav-link ${currentPage === "news" ? "is-current" : ""}">新着情報</a>
             <a href="index.html#company" class="nav-link">会社概要</a>
-            <a href="contact.html" class="nav-cta">お問い合わせ</a>
+            <a href="contact.html" class="nav-contact ${currentPage === "contact" ? "is-current" : ""}">お問い合わせ</a>
           </nav>
         </div>
       </header>
@@ -104,6 +101,7 @@ let NEWS_DATA = [
       a.addEventListener("click", () => {
         nav.classList.remove("is-open");
         toggle.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
       });
     });
   }
@@ -113,26 +111,23 @@ let NEWS_DATA = [
   if (footerMount) {
     footerMount.innerHTML = `
       <footer class="site-footer">
-        <div class="footer-inner">
-          <div class="footer-logo-badge">
-            <img src="logo.png" alt="マイスト株式会社 公式マーク">
-          </div>
-          <p class="footer-company">マイスト株式会社（MYST Co., Ltd.）</p>
-          <p class="footer-address">〒334-0073 埼玉県川口市赤井1283</p>
-          <nav class="footer-nav" aria-label="フッターナビゲーション">
-            <a href="index.html">TOP</a>
-            <a href="contents.html">事業案内</a>
-            <a href="news.html">新着情報</a>
-            <a href="contact.html">お問い合わせ</a>
-            <a href="privacy.html">個人情報保護方針</a>
-          </nav>
-          <p class="footer-copy">Copyright© 2026 MYST Co.,Ltd. All Rights Reserved.</p>
-        </div>
+        <img src="logo-white.png" alt="マイスト株式会社 公式マーク" class="footer-mark" onerror="this.style.display='none'">
+        <p class="footer-company">マイスト株式会社（MYST Co., Ltd.）</p>
+        <p class="footer-address">〒334-0073 埼玉県川口市赤井1283</p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="index.html">TOP</a>
+          <a href="contents.html">事業案内</a>
+          <a href="news.html">新着情報</a>
+          <a href="index.html#company">会社概要</a>
+          <a href="contact.html">お問い合わせ</a>
+          <a href="privacy.html">個人情報保護方針</a>
+        </nav>
+        <p class="footer-copy">Copyright© 2026 MYST Co.,Ltd. All Rights Reserved.</p>
       </footer>
     `;
   }
 
-  // Safe text-with-autolink renderer (XSS-safe)
+  // Safe text renderer with auto-linking for http/https URLs
   function appendTextWithLinks(container, text) {
     container.innerHTML = "";
     if (!text) return;
@@ -156,7 +151,7 @@ let NEWS_DATA = [
     }
   }
 
-  // Modal for Top Page News Preview
+  // News Detail Modal (for Top Page preview)
   function ensureModal() {
     let modal = document.getElementById("newsDetailModal");
     if (!modal) {
@@ -194,52 +189,53 @@ let NEWS_DATA = [
 
   function renderAllNewsViews() {
     // 1. Top Page (Latest 5)
-    const topList = document.getElementById("topNewsList");
+    const topList = document.getElementById("newsList");
     if (topList) {
       topList.innerHTML = "";
       NEWS_DATA.slice(0, 5).forEach((item, idx) => {
         const li = document.createElement("li");
         li.className = "news-item";
 
-        const dateEl = document.createElement("span");
-        dateEl.className = "news-date";
-        dateEl.textContent = item.date || "";
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "news-date";
+        dateSpan.textContent = item.date || "";
 
-        const titleEl = document.createElement("span");
-        titleEl.className = "news-headline";
-        titleEl.textContent = item.title || "";
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "news-title";
+        titleSpan.textContent = item.title || "";
 
-        const arrowEl = document.createElement("span");
-        arrowEl.className = "news-arrow";
-        arrowEl.textContent = "→";
+        const chevron = document.createElement("span");
+        chevron.className = "news-chevron";
+        chevron.textContent = "→";
 
         if (item.url && /^https?:\/\//i.test(item.url.trim())) {
           const a = document.createElement("a");
-          a.className = "news-trigger";
+          a.className = "news-link";
           a.href = item.url.trim();
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.append(dateEl, titleEl, arrowEl);
+          a.append(dateSpan, titleSpan, chevron);
           li.appendChild(a);
         } else if (item.body && item.body.trim() !== "") {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "news-trigger";
-          btn.append(dateEl, titleEl, arrowEl);
+          btn.className = "news-link";
+          btn.append(dateSpan, titleSpan, chevron);
           btn.addEventListener("click", () => openNewsModal(item));
           li.appendChild(btn);
         } else {
           const a = document.createElement("a");
-          a.className = "news-trigger";
+          a.className = "news-link";
           a.href = `news.html#article-${idx}`;
-          a.append(dateEl, titleEl, arrowEl);
+          a.append(dateSpan, titleSpan, chevron);
           li.appendChild(a);
         }
+
         topList.appendChild(li);
       });
     }
 
-    // 2. News Archive Page (All items with full body)
+    // 2. News Archive Page (All items)
     const archiveContainer = document.getElementById("newsArchiveContainer");
     if (archiveContainer) {
       archiveContainer.innerHTML = "";
@@ -275,7 +271,7 @@ let NEWS_DATA = [
     }
   }
 
-  // CSV Parser for Google Sheets Live Sync
+  // RFC-4180 CSV parser for Google Sheets integration
   function parseCSV(text) {
     const rows = [];
     let row = [], cur = "", inQuotes = false;
@@ -297,13 +293,13 @@ let NEWS_DATA = [
     return rows;
   }
 
-  async function loadNews() {
+  async function initNews() {
     if (GOOGLE_SHEET_CSV_URL.trim() !== "") {
       try {
         const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-cache" });
         if (res.ok) {
           const rows = parseCSV(await res.text()).slice(1);
-          const parsed = rows
+          const sheetNews = rows
             .filter((r) => r[0] && r[1])
             .map((r) => ({
               date: (r[0] || "").trim(),
@@ -312,16 +308,16 @@ let NEWS_DATA = [
               body: (r[3] || "").trim(),
               url: (r[4] || "").trim()
             }));
-          if (parsed.length > 0) NEWS_DATA = parsed;
+          if (sheetNews.length > 0) NEWS_DATA = sheetNews;
         }
-      } catch (e) {
-        console.warn("Googleスプレッドシート読込失敗のため内蔵データを表示します:", e);
+      } catch (err) {
+        console.warn("Googleシート読込失敗のため内蔵データを表示します:", err);
       }
     }
     renderAllNewsViews();
   }
 
-  loadNews();
+  initNews();
 
   // Contact Form Handler
   const contactForm = document.getElementById("mystContactForm");
@@ -357,21 +353,24 @@ let NEWS_DATA = [
     }
   }
 
-  // Visual News Editor (?edit をURL末尾につけた時のみ起動)
+  // かんたん編集パネル（URL末尾に ?edit をつけて開いた時のみ表示）
   if (new URLSearchParams(window.location.search).has("edit")) {
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+
     const panel = document.createElement("div");
     panel.className = "admin-panel";
     panel.innerHTML = `
       <h3>新着情報 かんたん追加（全ページ連動）</h3>
       <div class="admin-field">
         <label>日付</label>
-        <input type="text" id="admDate" value="${todayStr}">
+        <input type="text" id="admDate" value="${yyyy}.${mm}.${dd}">
       </div>
       <div class="admin-field">
         <label>タイトル</label>
-        <input type="text" id="admTitle" placeholder="例：新プロジェクト始動のお知らせ">
+        <input type="text" id="admTitle" placeholder="例：夏季休業のお知らせ">
       </div>
       <div class="admin-field">
         <label>カテゴリ</label>
@@ -382,33 +381,33 @@ let NEWS_DATA = [
         <textarea id="admBody" rows="4" placeholder="お知らせの本文を入力してください"></textarea>
       </div>
       <div class="admin-actions">
-        <button type="button" class="admin-btn admin-btn--primary" id="admPreviewBtn">画面に追加して確認</button>
-        <button type="button" class="admin-btn admin-btn--sub" id="admCopyBtn">保存用コードをコピー</button>
+        <button type="button" class="admin-btn admin-btn--add" id="admAddBtn">画面に追加して確認</button>
+        <button type="button" class="admin-btn admin-btn--copy" id="admCopyBtn">保存用コードをコピー</button>
       </div>
-      <div class="admin-msg" id="admMsg"></div>
+      <div class="admin-status" id="admStatus"></div>
     `;
     document.body.appendChild(panel);
 
-    document.getElementById("admPreviewBtn").addEventListener("click", () => {
+    document.getElementById("admAddBtn").addEventListener("click", () => {
       const date = document.getElementById("admDate").value.trim();
       const title = document.getElementById("admTitle").value.trim();
       const category = document.getElementById("admCat").value.trim() || "未分類";
       const body = document.getElementById("admBody").value.trim();
       if (!date || !title) {
-        document.getElementById("admMsg").textContent = "※日付とタイトルを入力してください";
+        document.getElementById("admStatus").textContent = "※日付とタイトルを入力してください";
         return;
       }
       NEWS_DATA.unshift({ date, title, category, url: "", body });
       renderAllNewsViews();
       document.getElementById("admTitle").value = "";
       document.getElementById("admBody").value = "";
-      document.getElementById("admMsg").textContent = "✓ 画面に反映しました！「保存用コードをコピー」で site.js に貼り付けられます。";
+      document.getElementById("admStatus").textContent = "✓ プレビューに反映しました！「保存用コードをコピー」で site.js に保存できます。";
     });
 
     document.getElementById("admCopyBtn").addEventListener("click", async () => {
-      const snippet = "let NEWS_DATA = " + JSON.stringify(NEWS_DATA, null, 2) + ";";
-      await navigator.clipboard.writeText(snippet);
-      document.getElementById("admMsg").textContent = "✓ コピー完了！site.js の NEWS_START〜NEWS_END に貼り付けて保存してください。";
+      const codeBlock = "let NEWS_DATA = " + JSON.stringify(NEWS_DATA, null, 2) + ";";
+      await navigator.clipboard.writeText(codeBlock);
+      document.getElementById("admStatus").textContent = "✓ コピー完了！site.js 内の NEWS_START〜NEWS_END に貼り付けてください。";
     });
   }
 })();
