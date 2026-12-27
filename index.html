@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="top">
@@ -18,32 +18,29 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-rings" aria-hidden="true">
-        <svg viewBox="0 0 700 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="265" cy="225" r="160" stroke="#43A03B" stroke-opacity="0.22" stroke-width="1.2"/>
-          <circle cx="435" cy="225" r="160" stroke="#43A03B" stroke-opacity="0.22" stroke-width="1.2"/>
-          <circle cx="350" cy="150" r="160" stroke="#B09266" stroke-opacity="0.22" stroke-width="1.2"/>
+      <div class="hero-ornament" aria-hidden="true">
+        <svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="230" cy="200" r="145" stroke="white" stroke-width="1"/>
+          <circle cx="370" cy="200" r="145" stroke="white" stroke-width="1"/>
+          <circle cx="300" cy="140" r="145" stroke="white" stroke-width="1"/>
         </svg>
       </div>
-      <div class="hero-inner">
-        <div class="hero-emblem">
-          <img src="logo.png" alt="マイスト株式会社 公式マーク">
-        </div>
+      <div class="hero-content">
+        <img src="logo-white.png" alt="" class="hero-mark" onerror="this.style.display='none'">
         <h1 class="hero-catch">
           <span class="nowrap">あなたの医・食・住を</span><span class="nowrap">コーディネート</span>
         </h1>
-        <div class="hero-divider"></div>
       </div>
     </section>
 
     <!-- マイストについて -->
     <section class="section section--white" id="about">
       <div class="container">
-        <div class="section-head section-head--center">
+        <div class="section-header section-header--center">
           <span class="section-num">01</span>
           <h2 class="section-title">マイストについて</h2>
         </div>
-        <div class="about-panel">
+        <div class="about-box">
           <p class="about-lead">
             マイスト株式会社は、<br>
             健康な体、安心できる食事、調和する住まいを提供し、<br>
@@ -51,7 +48,7 @@
           </p>
           <a href="contents.html" class="btn-primary">
             <span>事業内容はこちら</span>
-            <span aria-hidden="true">→</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -60,18 +57,18 @@
     <!-- 新着情報 -->
     <section class="section" id="news">
       <div class="container">
-        <div class="section-head">
+        <div class="section-header">
           <span class="section-num">02</span>
           <h2 class="section-title">新着情報</h2>
-          <span class="section-rule"></span>
+          <span class="section-line"></span>
         </div>
-        <div class="news-box">
-          <ul class="news-list" id="topNewsList"></ul>
+        <div class="news-card">
+          <ul class="news-list" id="newsList"></ul>
         </div>
-        <div class="news-more-wrap">
-          <a href="news.html" class="btn-outline">
+        <div class="news-footer">
+          <a href="news.html" class="link-more">
             <span>一覧はこちら</span>
-            <span aria-hidden="true">→</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -80,42 +77,42 @@
     <!-- 会社概要 -->
     <section class="section section--white" id="company">
       <div class="container">
-        <div class="section-head">
+        <div class="section-header">
           <span class="section-num">03</span>
           <h2 class="section-title">会社概要</h2>
-          <span class="section-rule"></span>
+          <span class="section-line"></span>
         </div>
         <table class="company-table">
           <tbody>
             <tr>
-              <th>社名</th>
+              <th>社名 ：</th>
               <td>マイスト株式会社</td>
             </tr>
             <tr>
-              <th>住所</th>
+              <th>住所 ：</th>
               <td>〒334-0073 埼玉県川口市赤井1283</td>
             </tr>
             <tr>
-              <th>設立</th>
+              <th>設立 ：</th>
               <td>2007年2月1日</td>
             </tr>
             <tr>
-              <th>資本金</th>
+              <th>資本金 ：</th>
               <td>1,000万円</td>
             </tr>
             <tr>
-              <th>事業内容</th>
+              <th>事業内容 ：</th>
               <td>
-                <div class="pillar-tags">
-                  <div class="pillar-tag-row">
+                <div class="business-pillars">
+                  <div class="pillar-item">
                     <span class="pillar-badge">【医】</span>
                     <span>コンサルティング（臨床試験・サプリメント）</span>
                   </div>
-                  <div class="pillar-tag-row">
+                  <div class="pillar-item">
                     <span class="pillar-badge">【食】</span>
                     <span>自治体農業プロジェクト</span>
                   </div>
-                  <div class="pillar-tag-row">
+                  <div class="pillar-item">
                     <span class="pillar-badge">【住】</span>
                     <span>賃貸管理、自然教室</span>
                   </div>
@@ -130,13 +127,13 @@
     <!-- Access -->
     <section class="section" id="access">
       <div class="container">
-        <div class="section-head">
+        <div class="section-header">
           <span class="section-num">04</span>
           <h2 class="section-title">Access</h2>
-          <span class="section-rule"></span>
+          <span class="section-line"></span>
         </div>
-        <div class="access-grid">
-          <div class="access-detail">
+        <div class="access-card">
+          <div class="access-info">
             <p class="access-address">〒334-0073 埼玉県川口市赤井1283</p>
           </div>
           <div class="access-map">
