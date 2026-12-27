@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ Contact - マイスト株式会社</title>
+  <meta name="description" content="マイスト株式会社へのお問い合わせフォームです。">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-hero">
+      <span class="page-hero-en">Contact</span>
+      <h1 class="page-hero-title">お問い合わせ</h1>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="form-card">
+          <p class="form-intro">
+            お問い合わせの際は<a href="privacy.html">個人情報保護方針</a>をお読みになり、同意のうえご記入ください。
+          </p>
+
+          <form id="mystContactForm">
+            <div class="form-group">
+              <label class="form-label" for="fCompany">
+                <span>法人名</span>
+                <span class="badge-opt">任意</span>
+              </label>
+              <input type="text" id="fCompany" name="company" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fName">
+                <span>お名前</span>
+                <span class="badge-req">必須</span>
+              </label>
+              <input type="text" id="fName" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fEmail">
+                <span>メールアドレス</span>
+                <span class="badge-req">必須</span>
+              </label>
+              <input type="email" id="fEmail" name="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fTel">
+                <span>電話番号</span>
+                <span class="badge-opt">任意</span>
+              </label>
+              <input type="tel" id="fTel" name="tel" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fMessage">
+                <span>お問い合わせ内容</span>
+                <span class="badge-req">必須</span>
+              </label>
+              <textarea id="fMessage" name="message" rows="6" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-consent">
+              <label>
+                <input type="checkbox" name="consent" required>
+                <span><a href="privacy.html" target="_blank" rel="noopener">個人情報保護方針</a>に同意する</span>
+              </label>
+            </div>
+
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn-primary">送信する</button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <script src="site.js"></script>
+</body>
+</html>
