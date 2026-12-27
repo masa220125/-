@@ -1,24 +1,18 @@
 @charset "UTF-8";
 
 :root {
-  --bg-ivory: #F6F8F4;
-  --bg-white: #FFFFFF;
-  --bg-sage: #ECF3E8;
-  --brand-forest: #153525;
-  --brand-deep: #1E4A34;
-  --brand-leaf: #43A03B;     /* 公式ロゴのリーフグリーン */
-  --brand-petal: #C5DFB4;    /* 公式ロゴの四つ葉ペタルグリーン */
-  --accent-earth: #B09266;
-  --text-primary: #1B2620;
-  --text-secondary: #526158;
-  --text-muted: #7A8A80;
-  --border-subtle: #DCE5DA;
-  --shadow-sm: 0 4px 16px rgba(21, 53, 37, 0.05);
-  --shadow-md: 0 16px 40px rgba(21, 53, 37, 0.08);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --container-max: 1040px;
+  --bg-base: #F7F8F5;
+  --bg-surface: #FFFFFF;
+  --brand-deep: #173B2E;
+  --brand-mid: #285947;
+  --brand-soft: #E9EFEA;
+  --accent-gold: #B69B74;
+  --text-main: #1C2420;
+  --text-sub: #54615A;
+  --border-light: #DFE5E0;
+  --shadow-soft: 0 12px 32px rgba(23, 59, 46, 0.06);
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
 *, *::before, *::after {
@@ -34,8 +28,8 @@ html {
 
 body {
   font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text-primary);
-  background-color: var(--bg-ivory);
+  color: var(--text-main);
+  background-color: var(--bg-base);
   line-height: 1.85;
   letter-spacing: 0.04em;
   -webkit-font-smoothing: antialiased;
@@ -44,146 +38,79 @@ body {
   flex-direction: column;
 }
 
-main {
-  flex: 1;
-}
+main { flex: 1; }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
+a { color: inherit; text-decoration: none; transition: all 0.25s ease; }
 
 /* ===== Header ===== */
 .site-header {
   position: fixed;
-  top: 0;
-  left: 0;
+  top: 0; left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(220, 229, 218, 0.85);
-  transition: box-shadow 0.3s ease, background 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(223, 229, 224, 0.85);
+  transition: box-shadow 0.3s ease;
 }
 
-.site-header.is-scrolled {
-  box-shadow: 0 6px 24px rgba(21, 53, 37, 0.07);
-}
+.site-header.is-scrolled { box-shadow: 0 4px 20px rgba(23, 59, 46, 0.07); }
 
 .header-inner {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
-  height: 80px;
+  height: 76px;
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.brand-link {
+.brand-logo {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-}
-
-.brand-mark {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-  mix-blend-mode: multiply; /* 白背景のlogo.pngを自然に透過合成 */
-  flex-shrink: 0;
-}
-
-.brand-text-group {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.brand-name {
   font-family: 'Shippori Mincho', serif;
-  font-size: 1.28rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--brand-forest);
+  color: var(--brand-deep);
   letter-spacing: 0.08em;
 }
 
-.brand-en {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.14em;
+.brand-logo img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-.global-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
+.global-nav { display: flex; align-items: center; gap: 30px; }
 
-.nav-link {
-  font-size: 0.92rem;
+.global-nav a {
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--text-primary);
   position: relative;
-  padding: 6px 2px;
+  padding: 4px 0;
 }
 
-.nav-link::after {
+.global-nav a::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand-leaf);
+  left: 0; bottom: 0;
+  width: 0; height: 1.5px;
+  background: var(--brand-mid);
   transition: width 0.25s ease;
 }
 
-.nav-link:hover,
-.nav-link.is-current {
-  color: var(--brand-deep);
-}
-
-.nav-link:hover::after,
-.nav-link.is-current::after {
-  width: 100%;
-}
-
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  background: var(--brand-forest);
-  color: #FFFFFF;
-  font-size: 0.88rem;
-  font-weight: 500;
-  box-shadow: 0 4px 14px rgba(21, 53, 37, 0.16);
-}
-
-.nav-cta:hover {
-  background: var(--brand-deep);
-  transform: translateY(-1px);
-}
+.global-nav a:hover::after,
+.global-nav a.is-current::after { width: 100%; }
 
 .menu-toggle {
   display: none;
-  background: var(--bg-white);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  width: 44px;
-  height: 44px;
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  width: 44px; height: 44px;
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -193,1037 +120,380 @@ img {
 
 .menu-toggle span {
   display: block;
-  width: 20px;
-  height: 1.5px;
-  background: var(--brand-forest);
-  transition: transform 0.25s ease;
+  width: 20px; height: 1.5px;
+  background: var(--brand-deep);
 }
 
-.menu-toggle.is-open span:nth-child(1) {
-  transform: translateY(3.75px) rotate(45deg);
-}
-
-.menu-toggle.is-open span:nth-child(2) {
-  transform: translateY(-3.75px) rotate(-45deg);
-}
-
-/* ===== Top Hero ===== */
+/* ===== Hero ===== */
 .hero {
   position: relative;
-  margin-top: 80px;
-  min-height: 560px;
+  min-height: 540px;
+  margin-top: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 88px 24px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 20%, rgba(197, 223, 180, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 85% 80%, rgba(67, 160, 59, 0.14) 0%, transparent 50%),
-    linear-gradient(160deg, #FFFFFF 0%, #F2F7EE 52%, #E8F1E3 100%);
-  border-bottom: 1px solid var(--border-subtle);
+    radial-gradient(circle at 18% 22%, rgba(74, 133, 108, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 82% 75%, rgba(182, 155, 116, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, #122E24 0%, #1D4939 55%, #16382C 100%);
+  padding: 80px 24px;
 }
 
-.hero-rings {
+.hero-ornament {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.16;
 }
 
-.hero-rings svg {
-  width: min(820px, 95vw);
-  height: auto;
-}
+.hero-ornament svg { width: min(760px, 92vw); height: auto; }
 
-.hero-inner {
+.hero-content {
   position: relative;
   z-index: 2;
-  max-width: 900px;
+  max-width: 920px;
   text-align: center;
-  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  color: #F7F9F7;
 }
 
-.hero-emblem {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 28px;
-  background: #FFFFFF;
-  border-radius: 24px;
-  padding: 10px;
-  box-shadow: 0 12px 32px rgba(21, 53, 37, 0.08);
-  border: 1px solid rgba(67, 160, 59, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-emblem img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.hero-mark {
+  height: 52px;
+  width: auto;
+  margin: 0 auto 24px;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 .hero-catch {
   font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.75rem, 4.3vw, 2.95rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  line-height: 1.55;
-  letter-spacing: 0.1em;
+  font-size: clamp(1.65rem, 4.2vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  padding: 28px 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(4px);
 }
 
-.hero-divider {
-  width: 56px;
-  height: 3px;
-  border-radius: 3px;
-  margin: 28px auto 0;
-  background: linear-gradient(90deg, var(--brand-leaf), var(--brand-petal));
-}
+.nowrap { display: inline-block; }
 
-.nowrap {
-  display: inline-block;
-}
-
-/* ===== Subpage Header ===== */
-.page-hero {
-  margin-top: 80px;
-  padding: 68px 24px 56px;
+/* ===== Subpage Hero (1個めの深緑トーン踏襲) ===== */
+.sub-hero {
+  margin-top: 76px;
+  padding: 84px 24px 72px;
   background:
-    radial-gradient(circle at 85% 20%, rgba(197, 223, 180, 0.45) 0%, transparent 50%),
-    linear-gradient(180deg, #FFFFFF 0%, #F1F6ED 100%);
-  border-bottom: 1px solid var(--border-subtle);
-  text-align: center;
+    radial-gradient(circle at 80% 30%, rgba(182, 155, 116, 0.18) 0%, transparent 55%),
+    linear-gradient(135deg, #122E24 0%, #1B4234 100%);
+  color: #F7F9F7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.page-hero-en {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--brand-leaf);
-  display: block;
-  margin-bottom: 8px;
-}
-
-.page-hero-title {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  letter-spacing: 0.1em;
-}
-
-/* ===== Layout & Sections ===== */
-.section {
-  padding: 92px 24px;
-}
-
-.section--white {
-  background-color: var(--bg-white);
-}
-
-.container {
-  max-width: var(--container-max);
+.sub-hero-inner {
+  max-width: 960px;
   margin: 0 auto;
 }
 
-.section-head {
+.sub-hero-eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+}
+
+.sub-hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* ===== Sections & Common ===== */
+.section { padding: 96px 24px; }
+.section--white { background-color: var(--bg-surface); }
+.container { max-width: 960px; margin: 0 auto; }
+
+.section-header {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 44px;
 }
 
-.section-head--center {
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-}
+.section-header--center { justify-content: center; flex-direction: column; gap: 12px; }
+.section-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--accent-gold); letter-spacing: 0.15em; }
+.section-title { font-family: 'Shippori Mincho', serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; color: var(--brand-deep); letter-spacing: 0.08em; }
+.section-line { flex: 1; height: 1px; background: var(--border-light); }
 
-.section-num {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-leaf);
-  letter-spacing: 0.16em;
-  background: var(--bg-sage);
-  padding: 4px 12px;
-  border-radius: 999px;
-}
-
-.section-title {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  letter-spacing: 0.08em;
-}
-
-.section-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--border-subtle);
-}
-
-/* ===== Buttons ===== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  padding: 16px 38px;
+  padding: 15px 36px;
   border-radius: 999px;
-  background: var(--brand-forest);
+  background-color: var(--brand-deep);
   color: #FFFFFF;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(21, 53, 37, 0.16);
+  box-shadow: 0 8px 20px rgba(23, 59, 46, 0.16);
 }
 
-.btn-primary:hover {
-  background: var(--brand-deep);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(21, 53, 37, 0.22);
-}
+.btn-primary:hover { background-color: var(--brand-mid); transform: translateY(-2px); }
 
-.btn-outline {
+.link-more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-white);
-  color: var(--brand-forest);
   font-size: 0.92rem;
   font-weight: 500;
+  color: var(--brand-deep);
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
 }
 
-.btn-outline:hover {
-  border-color: var(--brand-leaf);
-  background: var(--bg-sage);
-}
+.link-more:hover { border-color: var(--brand-mid); background: var(--brand-soft); }
 
-/* ===== Top: About ===== */
-.about-panel {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-}
+/* ===== About / News / Company / Access ===== */
+.about-box { text-align: center; max-width: 720px; margin: 0 auto; }
+.about-lead { font-family: 'Shippori Mincho', serif; font-size: clamp(1.08rem, 2.2vw, 1.35rem); line-height: 2.3; margin-bottom: 44px; }
 
-.about-lead {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.1rem, 2.2vw, 1.38rem);
-  line-height: 2.35;
-  color: var(--text-primary);
-  margin-bottom: 44px;
-}
-
-/* ===== Top: News List ===== */
-.news-box {
-  background: var(--bg-white);
+.news-card {
+  background: var(--bg-surface);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
   padding: 12px 32px;
 }
 
-.news-list {
-  list-style: none;
-}
+.news-list { list-style: none; }
+.news-item { border-bottom: 1px solid var(--border-light); }
+.news-item:last-child { border-bottom: none; }
 
-.news-item {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.news-item:last-child {
-  border-bottom: none;
-}
-
-.news-trigger {
+.news-link {
   display: flex;
   align-items: baseline;
-  gap: 24px;
+  gap: 28px;
+  padding: 22px 8px;
   width: 100%;
-  padding: 22px 10px;
   text-align: left;
   background: none;
   border: none;
   font: inherit;
   color: inherit;
   cursor: pointer;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
 }
 
-.news-trigger:hover {
-  background: var(--bg-ivory);
-  padding-left: 16px;
-  padding-right: 16px;
-}
+.news-link:hover { background-color: var(--bg-base); padding-left: 16px; padding-right: 16px; }
+.news-date { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--brand-mid); min-width: 105px; flex-shrink: 0; }
+.news-title { flex: 1; font-size: 0.98rem; font-weight: 500; }
+.news-chevron { color: var(--accent-gold); }
+.news-footer { margin-top: 28px; text-align: right; }
 
-.news-date {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--brand-leaf);
-  letter-spacing: 0.06em;
-  min-width: 104px;
-  flex-shrink: 0;
-}
+.company-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--brand-deep); }
+.company-table th, .company-table td { padding: 24px 20px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; font-size: 0.98rem; }
+.company-table th { width: 180px; font-weight: 700; color: var(--brand-deep); background-color: rgba(233, 239, 234, 0.35); }
+.business-pillars { display: flex; flex-direction: column; gap: 12px; }
+.pillar-item { display: flex; align-items: baseline; gap: 8px; }
+.pillar-badge { display: inline-block; font-weight: 700; color: var(--brand-deep); background: var(--brand-soft); padding: 2px 8px; border-radius: 6px; font-size: 0.9rem; flex-shrink: 0; }
 
-.news-headline {
-  flex: 1;
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.news-arrow {
-  color: var(--accent-earth);
-  font-size: 0.92rem;
-  transition: transform 0.2s ease;
-}
-
-.news-trigger:hover .news-arrow {
-  transform: translateX(4px);
-}
-
-.news-more-wrap {
-  margin-top: 28px;
-  text-align: right;
-}
-
-/* ===== Top: Company Table & Access ===== */
-.company-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 2px solid var(--brand-forest);
-}
-
-.company-table th,
-.company-table td {
-  padding: 22px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-  text-align: left;
-  vertical-align: top;
-  font-size: 0.98rem;
-}
-
-.company-table th {
-  width: 180px;
-  font-weight: 700;
-  color: var(--brand-forest);
-  background: rgba(236, 243, 232, 0.45);
-}
-
-.pillar-tags {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pillar-tag-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.pillar-badge {
-  display: inline-block;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--brand-forest);
-  background: var(--bg-sage);
-  border: 1px solid rgba(67, 160, 59, 0.25);
-  padding: 2px 10px;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-.access-grid {
-  background: var(--bg-white);
+.access-card {
+  background: var(--bg-surface);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1.45fr;
+  grid-template-columns: 1fr 1.4fr;
 }
 
-.access-detail {
-  padding: 44px 36px;
+.access-info { padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; }
+.access-address { font-size: 1.05rem; font-weight: 500; }
+.access-map iframe { width: 100%; height: 100%; min-height: 280px; border: 0; display: block; }
+
+/* ===== Editorial Business Page (事業案内：プロ仕様) ===== */
+.manifesto-band {
+  padding: 88px 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.manifesto-grid {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.manifesto-label {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.14em;
+  padding-top: 8px;
+  border-top: 1px solid var(--accent-gold);
+  display: inline-block;
+}
+
+.manifesto-statement {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  font-weight: 500;
+  color: var(--brand-deep);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.manifesto-sub {
+  font-size: 1rem;
+  color: var(--text-sub);
+  margin-bottom: 44px;
+}
+
+.project-rule {
+  padding-top: 28px;
+  border-top: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
+  gap: 8px;
 }
 
-.access-address {
-  font-size: 1.06rem;
-  font-weight: 500;
-  line-height: 1.85;
-}
-
-.access-map iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  border: 0;
-  display: block;
-}
-
-/* ===== Contents Page (事業案内) ===== */
-.wish-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
-  padding: 56px 40px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.wish-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--brand-forest), var(--brand-leaf), var(--brand-petal));
-}
-
-.wish-label {
-  display: inline-block;
+.project-rule-name {
   font-family: 'Shippori Mincho', serif;
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--brand-leaf);
-  letter-spacing: 0.12em;
-  margin-bottom: 20px;
-}
-
-.wish-main {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.3rem, 2.8vw, 1.85rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  line-height: 1.65;
-  margin-bottom: 16px;
-}
-
-.wish-sub {
-  font-size: 1.02rem;
-  color: var(--text-secondary);
-  margin-bottom: 36px;
-}
-
-.project-banner {
-  max-width: 680px;
-  margin: 0 auto;
-  background: linear-gradient(135deg, #F3F8F0 0%, #E7F1E1 100%);
-  border: 1px solid rgba(67, 160, 59, 0.28);
-  border-radius: var(--radius-md);
-  padding: 28px 24px;
-}
-
-.project-title {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.12rem, 2.3vw, 1.4rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  margin-bottom: 10px;
-}
-
-.project-desc {
-  font-size: 0.98rem;
-  font-weight: 500;
   color: var(--brand-deep);
 }
 
-.business-grid {
+.project-rule-copy {
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.pillar-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 56px;
+  grid-template-columns: 140px 1fr;
+  gap: 48px;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border-light);
+  align-items: start;
 }
 
-.biz-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  padding: 40px 30px;
+.pillar-row:last-child { border-bottom: none; }
+
+.pillar-index {
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  gap: 8px;
 }
 
-.biz-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
-.biz-kanji-wrap {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--bg-sage);
-  border: 1px solid rgba(67, 160, 59, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-
-.biz-kanji {
-  font-family: 'Shippori Mincho', serif;
-  font-size: 1.85rem;
-  font-weight: 600;
-  color: var(--brand-forest);
-}
-
-.biz-lead {
-  font-family: 'Shippori Mincho', serif;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--brand-forest);
-  line-height: 1.75;
-  margin-bottom: 22px;
-}
-
-.biz-items {
-  list-style: none;
-  margin-bottom: 24px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.biz-items li {
-  background: var(--bg-ivory);
-  border-left: 3px solid var(--brand-leaf);
-  padding: 10px 14px;
-  border-radius: 0 8px 8px 0;
-  font-size: 0.94rem;
-  font-weight: 500;
-}
-
-.biz-closing {
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-  padding-top: 18px;
-  border-top: 1px dashed var(--border-subtle);
-  font-weight: 500;
-}
-
-/* ===== News Archive Page (新着情報一覧) ===== */
-.news-archive-list {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.news-article-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  padding: 36px 36px;
-  scroll-margin-top: 104px;
-}
-
-.news-article-meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-
-.news-category-badge {
+.pillar-index span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+}
+
+.pillar-index strong {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--brand-deep);
+}
+
+.pillar-lead {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.18rem, 2.3vw, 1.45rem);
   font-weight: 500;
   color: var(--brand-deep);
-  background: var(--bg-sage);
-  padding: 3px 12px;
-  border-radius: 999px;
-}
-
-.news-article-title {
-  font-family: 'Shippori Mincho', serif;
-  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
-  font-weight: 600;
-  color: var(--brand-forest);
-  margin-bottom: 18px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.news-article-body {
-  font-size: 0.96rem;
-  line-height: 1.95;
-  color: var(--text-primary);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.news-article-body a {
-  color: var(--brand-leaf);
-  text-decoration: underline;
-  font-weight: 500;
-}
-
-/* ===== Contact Page (お問い合わせ) ===== */
-.form-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
-  padding: 48px 44px;
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.form-intro {
-  font-size: 0.96rem;
-  color: var(--text-secondary);
-  margin-bottom: 36px;
-  text-align: center;
-}
-
-.form-intro a {
-  color: var(--brand-leaf);
-  text-decoration: underline;
-  font-weight: 500;
-}
-
-.form-group {
+  line-height: 1.8;
   margin-bottom: 24px;
 }
 
-.form-label {
+.pillar-bullets {
+  list-style: none;
+  border-top: 1px solid var(--border-light);
+  margin-bottom: 24px;
+}
+
+.pillar-bullets li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.98rem;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
+  gap: 12px;
+}
+
+.pillar-bullets li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.pillar-tail {
   font-size: 0.94rem;
-  color: var(--brand-forest);
-  margin-bottom: 8px;
-}
-
-.badge-req {
-  font-size: 0.72rem;
-  background: #C94A38;
-  color: #FFFFFF;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-weight: 700;
-}
-
-.badge-opt {
-  font-size: 0.72rem;
-  background: var(--bg-sage);
-  color: var(--text-secondary);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-weight: 500;
-}
-
-.form-control {
-  width: 100%;
-  padding: 13px 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: 0.96rem;
-  background: var(--bg-ivory);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--brand-leaf);
-  background: var(--bg-white);
-  box-shadow: 0 0 0 3px rgba(67, 160, 59, 0.12);
-}
-
-.form-consent {
-  margin: 32px 0;
-  padding: 18px 20px;
-  background: var(--bg-ivory);
-  border-radius: var(--radius-sm);
-  text-align: center;
-}
-
-.form-consent label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  font-size: 0.94rem;
-  font-weight: 500;
-}
-
-.form-consent input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--brand-leaf);
-}
-
-.form-consent a {
-  color: var(--brand-leaf);
-  text-decoration: underline;
-}
-
-.form-submit-wrap {
-  text-align: center;
-}
-
-.form-feedback {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-sage);
-  color: var(--brand-forest);
-  font-size: 0.92rem;
-  display: none;
-  text-align: center;
-}
-
-/* ===== Privacy Policy Page ===== */
-.policy-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  padding: 48px 44px;
-  max-width: 840px;
-  margin: 0 auto;
-}
-
-.policy-block {
-  margin-bottom: 32px;
-}
-
-.policy-block h2 {
-  font-family: 'Shippori Mincho', serif;
-  font-size: 1.2rem;
-  color: var(--brand-forest);
-  margin-bottom: 12px;
-  padding-left: 14px;
-  border-left: 4px solid var(--brand-leaf);
-}
-
-.policy-block p {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  line-height: 1.95;
-}
-
-.policy-contact {
-  margin-top: 40px;
-  padding: 28px;
-  background: var(--bg-ivory);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.95rem;
-}
-
-.policy-contact a {
-  color: var(--brand-leaf);
-  text-decoration: underline;
-  font-weight: 500;
+  color: var(--text-sub);
 }
 
 /* ===== Footer ===== */
 .site-footer {
-  background: var(--brand-forest);
-  color: rgba(255, 255, 255, 0.88);
-  padding: 64px 24px 36px;
-}
-
-.footer-inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  background-color: var(--brand-deep);
+  color: rgba(255, 255, 255, 0.86);
+  padding: 56px 24px 36px;
   text-align: center;
 }
 
-.footer-logo-badge {
-  width: 60px;
-  height: 60px;
-  background: #FFFFFF;
-  border-radius: 16px;
-  padding: 7px;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+.footer-mark {
+  height: 44px;
+  width: auto;
+  margin: 0 auto 16px;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }
 
-.footer-logo-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+.footer-company { font-family: 'Shippori Mincho', serif; font-size: 1.15rem; color: #FFFFFF; margin-bottom: 8px; }
+.footer-address { font-size: 0.9rem; color: rgba(255, 255, 255, 0.72); margin-bottom: 24px; }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-bottom: 32px; font-size: 0.88rem; }
+.footer-nav a { color: rgba(255, 255, 255, 0.78); }
+.footer-nav a:hover { color: #FFFFFF; }
+.footer-copy { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; max-width: 960px; margin: 0 auto; }
 
-.footer-company {
-  font-family: 'Shippori Mincho', serif;
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: #FFFFFF;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-
-.footer-address {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 28px;
-}
-
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px 28px;
-  margin-bottom: 32px;
-  font-size: 0.88rem;
-}
-
-.footer-nav a {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.footer-nav a:hover {
-  color: var(--brand-petal);
-}
-
-.footer-copy {
-  width: 100%;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* ===== Modal & Admin Helper (?edit) ===== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(21, 53, 37, 0.55);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-backdrop.is-active {
-  display: flex;
-}
-
-.modal-card {
-  background: var(--bg-white);
-  max-width: 640px;
-  width: 100%;
-  border-radius: var(--radius-lg);
-  padding: 36px 32px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
-  position: relative;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.modal-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-ivory);
-  cursor: pointer;
-  font-size: 1.1rem;
-}
-
-.admin-panel {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 300;
-  width: min(410px, calc(100vw - 32px));
-  background: #FFFFFF;
-  border: 2px solid var(--brand-forest);
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-  font-size: 0.84rem;
-}
-
-.admin-panel h3 {
-  font-size: 0.98rem;
-  color: var(--brand-forest);
-  margin-bottom: 10px;
-}
-
-.admin-field {
-  margin-bottom: 9px;
-}
-
-.admin-field label {
-  display: block;
-  font-weight: 700;
-  font-size: 0.76rem;
-  color: var(--text-secondary);
-  margin-bottom: 2px;
-}
-
-.admin-field input,
-.admin-field textarea {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  font: inherit;
-}
-
-.admin-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.admin-btn {
-  flex: 1;
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-
-.admin-btn--primary {
-  background: var(--brand-forest);
-  color: #FFFFFF;
-}
-
-.admin-btn--sub {
-  background: var(--bg-sage);
-  color: var(--brand-forest);
-  border: 1px solid var(--brand-leaf);
-}
-
-.admin-msg {
-  margin-top: 8px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--brand-leaf);
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 900px) {
-  .business-grid {
-    grid-template-columns: 1fr;
-  }
-}
+/* ===== Modal & Admin ===== */
+.modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(18, 46, 36, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.is-active { display: flex; }
+.modal-card { background: var(--bg-surface); max-width: 600px; width: 100%; border-radius: var(--radius-lg); padding: 36px 32px; position: relative; max-height: 85vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-light); background: var(--bg-base); cursor: pointer; }
+.modal-body { margin-top: 18px; white-space: pre-wrap; line-height: 1.9; }
 
 @media (max-width: 768px) {
-  .menu-toggle {
-    display: flex;
-  }
-
+  .menu-toggle { display: flex; }
   .global-nav {
-    position: fixed;
-    top: 80px;
-    left: 0;
-    width: 100%;
-    background: #FFFFFF;
-    flex-direction: column;
-    padding: 24px;
-    gap: 18px;
-    border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
-    transform: translateY(-130%);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.28s ease;
+    position: fixed; top: 76px; left: 0; width: 100%; background: #FFFFFF;
+    flex-direction: column; padding: 20px 24px 28px; gap: 18px;
+    border-bottom: 1px solid var(--border-light);
+    transform: translateY(-120%); opacity: 0; pointer-events: none; transition: all 0.28s ease;
   }
-
-  .global-nav.is-open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .hero {
-    min-height: 430px;
-    padding: 64px 20px;
-  }
-
-  .section {
-    padding: 68px 20px;
-  }
-
-  .news-box,
-  .news-article-card,
-  .form-card,
-  .policy-card,
-  .wish-card {
-    padding: 28px 20px;
-  }
-
-  .news-trigger {
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px 4px;
-  }
-
-  .news-arrow {
-    display: none;
-  }
-
-  .company-table th,
-  .company-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .company-table th {
-    padding: 14px 16px 4px;
-    border-bottom: none;
-  }
-
-  .company-table td {
-    padding: 4px 16px 16px;
-  }
-
-  .access-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .access-detail {
-    padding: 28px 22px;
-  }
+  .global-nav.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .manifesto-grid, .pillar-row, .access-card { grid-template-columns: 1fr; gap: 20px; }
+  .pillar-row { padding: 44px 0; }
+  .news-link { flex-direction: column; gap: 6px; }
+  .company-table th, .company-table td { display: block; width: 100%; }
+  .company-table th { padding-bottom: 6px; border-bottom: none; }
 }
