@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OIKIA（オイキア）｜マイスト株式会社 賃貸物件コレクション</title>
+  <meta name="description" content="マイスト株式会社がご紹介・管理する賃貸レジデンスサイト「OIKIA（オイキア）」。埼玉県（川口・さいたま）・東京都の賃貸物件の空室状況をご案内します。">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estate.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="est-header" id="estHeader">
+    <div class="est-header-inner">
+      <a href="index.html" class="est-brand">
+        <img src="../logo.png" alt="MYST" class="est-brand-logo">
+        <div class="est-brand-Titles">
+          <span class="est-brand-greek">OIKIA</span>
+          <span class="est-brand-sub">オイキア｜MYST RENTAL</span>
+        </div>
+      </a>
+
+      <nav class="est-nav">
+        <a href="#properties" class="est-nav-link">物件一覧</a>
+        <a href="../contact.html?property=賃貸物件全般" class="est-nav-link">お問い合わせ</a>
+        <a href="../index.html" class="est-corp-link">
+          <span>マイスト公式HP</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bright Sunlit Hero -->
+    <section class="est-hero">
+      <div class="est-hero-bg-arch" aria-hidden="true">
+        <svg viewBox="0 0 800 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M180 420V210C180 110.589 260.589 30 360 30H440C539.411 30 620 110.589 620 210V420" stroke="#2F6B4F" stroke-opacity="0.12" stroke-width="1.5"/>
+          <path d="M240 420V220C240 142.68 302.68 80 380 80H420C497.32 80 560 142.68 560 220V420" stroke="#C59B6D" stroke-opacity="0.18" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <div class="est-hero-inner">
+        <p class="est-hero-eyebrow">ΟΙΚΙΑ — RESIDENCE COLLECTION</p>
+        <h1 class="est-hero-title">光と調和する、<span class="nowrap">心地よい暮らしの拠点。</span></h1>
+        <p class="est-hero-lead">
+          ギリシャ語で「住まい・暮らしの空間」を意味する <strong>OIKIA（オイキア）</strong>。<br class="pc-only">
+          マイスト株式会社が厳選・管理する賃貸物件の最新空室情報をご案内します。
+        </p>
+
+        <div class="est-stats-bar">
+          <div class="est-stat-item">
+            <span class="est-stat-label">取り扱い物件</span>
+            <strong class="est-stat-num" id="statTotal">5</strong>
+            <span class="est-stat-unit">棟</span>
+          </div>
+          <span class="est-stat-divider"></span>
+          <div class="est-stat-item">
+            <span class="est-stat-label">空室・募集予定</span>
+            <strong class="est-stat-num est-stat-num--accent" id="statAvailable">-</strong>
+            <span class="est-stat-unit">棟</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Property Grid -->
+    <section class="est-section" id="properties">
+      <div class="est-container">
+        <div class="est-toolbar">
+          <div class="est-filters" id="filterBar" role="tablist" aria-label="物件の絞り込み">
+            <button type="button" class="est-filter-btn is-active" data-filter="all">すべて</button>
+            <button type="button" class="est-filter-btn" data-filter="open">空室・空き予定のみ</button>
+            <button type="button" class="est-filter-btn" data-filter="川口市">川口市</button>
+            <button type="button" class="est-filter-btn" data-filter="さいたま市">さいたま市</button>
+            <button type="button" class="est-filter-btn" data-filter="墨田区">東京都墨田区</button>
+          </div>
+        </div>
+
+        <div class="est-grid" id="propertyGrid"></div>
+      </div>
+    </section>
+
+    <!-- Inquiry Banner -->
+    <section class="est-cta-section">
+      <div class="est-container">
+        <div class="est-cta-card">
+          <div>
+            <p class="est-cta-eyebrow">INQUIRY &amp; VIEWING</p>
+            <h2 class="est-cta-title">最新の空室確認・内見のご相談はお気軽にどうぞ</h2>
+            <p class="est-cta-desc">募集前の空き予定情報や初期費用・入居時期のご相談など、マイスト株式会社が直接丁寧にご案内いたします。</p>
+          </div>
+          <a href="../contact.html?property=賃貸物件のお問い合わせ" class="est-btn-primary">
+            <span>お問い合わせフォームへ</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="est-footer">
+    <div class="est-container est-footer-inner">
+      <div class="est-footer-brand">
+        <span class="est-brand-greek">OIKIA</span>
+        <p class="est-footer-company">運営：マイスト株式会社（〒334-0073 埼玉県川口市赤井1283）</p>
+      </div>
+      <div class="est-footer-links">
+        <a href="../index.html">コーポレートTOP</a>
+        <a href="../contents.html">事業案内</a>
+        <a href="../contact.html">お問い合わせ</a>
+        <a href="../privacy.html">個人情報保護方針</a>
+      </div>
+    </div>
+    <p class="est-footer-copy">Copyright© 2026 MYST Co.,Ltd. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Property Detail Modal -->
+  <div class="est-modal-backdrop" id="propModal" role="dialog" aria-modal="true" aria-labelledby="modalPropName">
+    <div class="est-modal-card">
+      <button type="button" class="est-modal-close" id="modalCloseBtn" aria-label="閉じる">×</button>
+
+      <div class="est-modal-gallery" id="modalGallery"></div>
+
+      <div class="est-modal-body">
+        <div class="est-modal-meta">
+          <span class="est-status-badge" id="modalStatusBadge"></span>
+          <span class="est-area-tag" id="modalAreaTag"></span>
+        </div>
+
+        <h2 class="est-modal-title" id="modalPropName"></h2>
+        <p class="est-modal-address" id="modalAddress"></p>
+
+        <div class="est-vacancy-board">
+          <h3 class="est-board-heading">現在の空き情報・募集状況</h3>
+          <p class="est-board-headline" id="modalVacancyHeadline"></p>
+          <div class="est-board-rooms" id="modalVacantRooms"></div>
+        </div>
+
+        <div class="est-spec-grid" id="modalSpecs"></div>
+
+        <div class="est-comment-box" id="modalCommentWrap">
+          <h3 class="est-sub-heading">物件メモ・特徴</h3>
+          <p id="modalComment"></p>
+        </div>
+
+        <div class="est-map-wrap">
+          <h3 class="est-sub-heading">所在地マップ</h3>
+          <div class="est-map-frame" id="modalMapContainer"></div>
+        </div>
+
+        <div class="est-modal-actions">
+          <a href="#" id="modalContactBtn" class="est-btn-primary est-btn-full">
+            <span>この物件の空室確認・内見を問い合わせる</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="estate.js"></script>
+</body>
+</html>
